@@ -36,6 +36,10 @@ public final class Main extends JavaPlugin {
         getCommand("recording").setExecutor(RecCMD);
         getCommand("recording").setTabCompleter(RecCMD);
 
+        RiCommand RiCMD = new RiCommand(this);
+        getCommand("recordingindicator").setExecutor(RiCMD);
+        getCommand("recordingindicator").setTabCompleter(RiCMD);
+
         new Placeholders(this).register();
     }
 
