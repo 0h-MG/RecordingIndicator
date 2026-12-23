@@ -55,7 +55,7 @@ public class PermissionManager implements Listener {
                     user.data().remove(node);
                 }
             }
-        }).whenComplete((user, ex) -> {
+        }).whenComplete((result, ex) -> {
             if (ex != null) {
                 plugin.getLogger().severe(
                         "Failed to update LuckPerms permissions for "
@@ -64,9 +64,17 @@ public class PermissionManager implements Listener {
                 return;
             }
         
-            luckPerms.getMessagingService().ifPresent(messagingService ->
-                    messagingService.pushUserUpdate(user)
-            );
+            luckPerms.getUserManager().loadUser(uuid).thenAccept(user -> {
+                luckPerms.getMessagingService().ifPresent(messagingService ->
+                        messagingService.pushUserUpdate(user)
+                );
+            }).exceptionally(loadEx -> {
+                plugin.getLogger().severe(
+                        "Failed to reload LuckPerms user " + uuid
+                                + ": " + loadEx.getMessage()
+                );
+                return null;
+            });
         });
     }
 
