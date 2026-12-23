@@ -3,6 +3,8 @@ author: Max__G
 version: '1.0-SNAPSHOT'
 main: uk.maxwellg.Main
 api-version: '1.20'
+depend:
+  - LuckPerms
 commands:
   live:
     description: Set yourself as live
