@@ -48,19 +48,25 @@ public class PermissionManager implements Listener {
                 Node node = Node.builder(permission)
                         .value(false)
                         .build();
-
+        
                 if (restricted) {
                     user.data().add(node);
                 } else {
                     user.data().remove(node);
                 }
             }
-        }).exceptionally(ex -> {
-            plugin.getLogger().severe(
-                    "Failed to update LuckPerms permissions for "
-                            + uuid + ": " + ex.getMessage()
+        }).whenComplete((user, ex) -> {
+            if (ex != null) {
+                plugin.getLogger().severe(
+                        "Failed to update LuckPerms permissions for "
+                                + uuid + ": " + ex.getMessage()
+                );
+                return;
+            }
+        
+            luckPerms.getMessagingService().ifPresent(messagingService ->
+                    messagingService.pushUserUpdate(user)
             );
-            return null;
         });
     }
 
