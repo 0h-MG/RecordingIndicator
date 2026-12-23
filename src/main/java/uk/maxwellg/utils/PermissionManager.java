@@ -32,17 +32,12 @@ public class PermissionManager implements Listener {
     public void update(OfflinePlayer offlinePlayer, String value) {
         UUID uuid = offlinePlayer.getUniqueId();
 
-        boolean restricted = plugin.getConfig().getBoolean(
-                "permissions.enabled", true
-        );
-
-        List<String> restrictedValues = plugin.getConfig().getStringList(
-                "permissions.disabled-while"
-        );
-
-        restricted = restricted && value != null &&
-                restrictedValues.stream()
-                        .anyMatch(v -> v.equalsIgnoreCase(value));
+        final boolean restricted =
+            plugin.getConfig().getBoolean("permissions.enabled", true)
+            && value != null
+            && plugin.getConfig().getStringList("permissions.disabled-while")
+                    .stream()
+                    .anyMatch(v -> v.equalsIgnoreCase(value));
 
         List<String> permissions = plugin.getConfig().getStringList(
                 "permissions.disabled-permissions"
